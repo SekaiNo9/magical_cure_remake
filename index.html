@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Magical_Cure_Remake</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="loi-thoai.js"></script>
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="play" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M6 5Q6 2 9 4L21 11Q23 12 21 13L9 20Q6 22 6 19Z" />
+      </symbol>
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M12 6Q8 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q16 3 12 6V20" />
+      </symbol>
+      <symbol id="movie" viewBox="0 0 24 24">
+        <rect x="2" y="5" width="14" height="14" rx="3" />
+        <path d="M16 10L22 6V18L16 14" />
+      </symbol>
+      <symbol id="sound" viewBox="0 0 24 24">
+        <path d="M3 9H7L12 4V20L7 15H3ZM16 9Q19 12 16 15M19 5Q26 12 19 19" />
+      </symbol>
+      <symbol id="mute" viewBox="0 0 24 24">
+        <path d="M3 9H7L12 4V20L7 15H3ZM16 9L22 15M16 15L22 9" />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24">
+        <path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15" />
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="5" d="M8 5V19M16 5V19" /></symbol>
+      <symbol id="x" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5" /></symbol>
+      <symbol id="back" viewBox="0 0 24 24"><path d="M10 5L3 12L10 19M4 12H21" /></symbol>
+    </svg>
+    <main hidden>
+      <canvas id="sky" width="480" height="270" aria-hidden="true"></canvas>
+      <section id="home" hidden aria-label="Magical_Cure_Remake">
+        <div class="chapter-mark">
+          <span class="chapter-gems" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="chapterName">Giấc mơ</span>
+        </div>
+        <div class="splash">
+          <div class="scene" aria-hidden="true">
+            <span class="halo"></span>
+            <canvas class="hero" width="96" height="96" aria-label="Miku"></canvas>
+            <img class="bunny" data-sprite="Yukine_Follow" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
+            <img class="heart" data-sprite="Love" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
+            <img class="note" data-sprite="Note_Follow" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
+          </div>
+          <div class="title">
+            <h1 aria-label="Magical_Cure_Remake">
+              <canvas id="logo" width="170" height="88" aria-hidden="true"
+                >Magical_Cure_Remake</canvas
+              >
+            </h1>
+            <button data-do="new" class="primary start">
+              <svg><use href="#play" /></svg><span id="playText">Chơi</span>
+            </button>
+            <div class="row">
+              <button data-do="fresh">
+                <svg viewBox="0 0 24 24"><path d="M12 4V20M4 12H20" /></svg>Chơi mới
+              </button>
+              <button data-do="guide">
+                <svg><use href="#book" /></svg>Sổ tay
+              </button>
+            </div>
+            <small id="saveWarning" hidden>Chỉ lưu được trong lượt này.</small>
+          </div>
+        </div>
+      </section>
+      <section id="match" hidden aria-label="Trận chiến">
+        <div id="compact"><b></b><b></b><span></span></div>
+        <div class="board">
+          <canvas
+            tabindex="0"
+            width="1200"
+            height="675"
+            aria-label="Đấu trường. Miku tự bắn theo hướng WASD hoặc cần ảo. J khiên, K tia sáng, Space lướt. P tạm dừng."
+          ></canvas>
+        </div>
+        <div id="pad" aria-label="Cần điều khiển ảo" role="group">
+          <span>▲</span><span>▶</span><span>▼</span><span>◀</span><i></i>
+        </div>
+        <div id="skills">
+          <button data-skill="J" tabindex="-1">
+            <img data-sprite="Barrier" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" /><kbd>J</kbd><span>Khiên</span><small></small>
+          </button>
+          <button data-skill="K" tabindex="-1">
+            <svg viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges">
+              <path fill="#cc326e" d="M0 10h8V7h4V4h3v5h17v14H15v5h-3v-3H8v-3H0z" />
+              <path fill="#ff8fb2" d="M1 12h10V8h2v3h19v10H13v3h-2v-4H1z" />
+              <path
+                fill="#fff"
+                d="M5 14h27v4H5zM20 2h2v6h-2zM18 4h6v2h-6zM24 25h6v2h-6zM26 23h2v6h-2z"
+              /></svg
+            ><kbd>K</kbd><span>Beam</span><small></small>
+          </button>
+          <button data-skill="Space" aria-label="Dash · Phím cách" tabindex="-1">
+            <img data-sprite="Song" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" /><kbd>Space</kbd><span>Dash</span><small></small>
+          </button>
+        </div>
+      </section>
+      <section id="panel" hidden></section>
+      <section id="film" hidden>
+        <p id="filmProgress" hidden>Đang mở phim…</p>
+        <p id="concert"></p>
+        <video controls playsinline preload="metadata"></video>
+        <div class="film-actions row">
+          <button data-do="hear">Bật tiếng</button><button data-do="skip">Bỏ qua ▸</button>
+        </div>
+      </section>
+      <nav aria-label="Điều khiển">
+        <button data-do="pause" hidden class="round" aria-label="Tạm dừng" title="Tạm dừng (P)">
+          <svg><use href="#pause" /></svg>
+        </button>
+        <button data-do="audio" class="round" aria-label="Tắt âm thanh" title="Tắt âm thanh">
+          <svg><use href="#sound" /></svg>
+        </button>
+        <button data-do="screen" class="round" aria-label="Toàn màn hình" title="Toàn màn hình">
+          <svg><use href="#expand" /></svg>
+        </button>
+      </nav>
+      <div id="status" role="status"></div>
+    </main>
+  </body>
+</html>

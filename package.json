@@ -1,0 +1,21 @@
+{
+  "name": "magical-cure-remake",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "build:full": "node build.mjs --with-media",
+    "preview": "node build.mjs --preview && node preview.mjs",
+    "test": "node --test test/game.test.mjs",
+    "test:browser": "node test/browser.mjs && node test/journey.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.0",
+    "sharp": "0.35.5"
+  }
+}
